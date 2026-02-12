@@ -1,321 +1,338 @@
-import { Question, OperatorProfile } from '../types';
+import { Question, Profile } from '../types';
 
 export const QUESTIONS: Question[] = [
-{
-  id: 'q1',
-  text: {
-    es: 'Cuando el cliente agenda, ¿qué le prometes sobre la llegada?',
-    en: 'When a customer books, what do you promise regarding arrival?'
-  },
-  options: [
   {
-    value: 'exact',
-    label: {
-      es: 'Hora exacta (ej: 2:00 PM)',
-      en: 'Exact time (e.g., 2:00 PM)'
+    id: 'q1',
+    text: {
+      es: 'Cuando un cliente agenda, ¿cómo confirmas la hora de llegada?',
+      en: 'When a customer books, what do they know about your arrival time?'
     },
-    scoreWeight: 1,
-    profileWeight: 'reactive-survivor'
+    options: [
+      {
+        value: 'exact',
+        label: {
+          es: 'Hora exacta (ej: 2:00 PM)',
+          en: 'Exact time (e.g., 9:00 AM)'
+        }
+      },
+      {
+        value: 'window',
+        label: {
+          es: 'Ventana de llegada (ej: 2–4 PM)',
+          en: 'Arrival window (e.g., 9–11 AM)'
+        }
+      },
+      {
+        value: 'call-ahead',
+        label: {
+          es: 'Aviso “vamos en camino” antes de llegar',
+          en: 'We call/text when we’re on the way'
+        }
+      },
+      {
+        value: 'depends',
+        label: {
+          es: 'Se ajusta según el día',
+          en: 'It depends'
+        }
+      }
+    ]
   },
+
   {
-    value: 'window',
-    label: {
-      es: 'Ventana de tiempo (ej: 2-4 PM)',
-      en: 'Time window (e.g., 2-4 PM)'
+    id: 'q2',
+    text: {
+      es: 'Para armar el día, ¿qué manda primero?',
+      en: 'When building the day, what drives the schedule first?'
     },
-    scoreWeight: 4,
-    profileWeight: 'balanced'
+    options: [
+      {
+        value: 'zip',
+        label: {
+          es: 'Ruta/ZIP (minimizar manejo)',
+          en: 'Route/zip code (minimize drive time)'
+        }
+      },
+      {
+        value: 'urgency',
+        label: {
+          es: 'Urgencia del cliente',
+          en: 'Urgency (who needs it now)'
+        }
+      },
+      {
+        value: 'tech-skill',
+        label: {
+          es: 'Disponibilidad/habilidad del técnico',
+          en: 'Tech skill/availability'
+        }
+      },
+      {
+        value: 'random',
+        label: {
+          es: 'Como vayan entrando',
+          en: 'Whatever comes in'
+        }
+      }
+    ]
   },
+
   {
-    value: 'call-ahead',
-    label: {
-      es: 'Avisamos cuando vamos en camino',
-      en: 'We call when on the way'
+    id: 'q3',
+    text: {
+      es: '¿Dónde coordina tu equipo la agenda hoy?',
+      en: 'Where does your schedule live today?'
     },
-    scoreWeight: 5,
-    profileWeight: 'ruta-first'
+    options: [
+      {
+        value: 'paper',
+        label: {
+          es: 'Papel / Pizarra',
+          en: 'Paper / Whiteboard'
+        }
+      },
+      {
+        value: 'calendar',
+        label: {
+          es: 'Google Calendar / Outlook',
+          en: 'Google Calendar / Outlook'
+        }
+      },
+      {
+        value: 'excel',
+        label: {
+          es: 'Excel / Hojas de cálculo',
+          en: 'Spreadsheets (Excel)'
+        }
+      },
+      {
+        value: 'fsm',
+        label: {
+          es: 'Software de field service (FSM)',
+          en: 'FSM software (ServiceTitan, HCP, etc.)'
+        }
+      }
+    ]
   },
-  {
-    value: 'depends',
-    label: { es: 'Depende del día', en: 'Depends on the day' },
-    scoreWeight: 2,
-    profileWeight: 'tech-constraint'
-  }]
 
-},
-{
-  id: 'q2',
-  text: {
-    es: '¿Qué manda más cuando armas la ruta del día?',
-    en: 'What dictates the daily route planning?'
-  },
-  options: [
   {
-    value: 'zip',
-    label: {
-      es: 'Código Postal / Ruta lógica',
-      en: 'ZIP Code / Logical route'
+    id: 'q4',
+    text: {
+      es: '¿Qué te está haciendo perder más trabajos esta semana?',
+      en: 'Which one happened this week?'
     },
-    scoreWeight: 5,
-    profileWeight: 'ruta-first'
+    options: [
+      {
+        value: 'no-shows',
+        label: {
+          es: 'No-shows (llegan y no hay nadie)',
+          en: 'No-shows (tech arrived, nobody home)'
+        }
+      },
+      {
+        value: 'drive-time',
+        label: {
+          es: 'Mucho manejo entre trabajos',
+          en: 'Too much drive time between jobs'
+        }
+      },
+      {
+        value: 'callbacks',
+        label: {
+          es: 'Volver por repuestos / retrabajos',
+          en: 'Return trips (parts / rework)'
+        }
+      },
+      {
+        value: 'gaps',
+        label: {
+          es: 'Huecos que no se logran llenar',
+          en: 'Gaps you can’t fill'
+        }
+      }
+    ]
   },
-  {
-    value: 'urgency',
-    label: { es: 'Urgencia del cliente', en: 'Customer urgency' },
-    scoreWeight: 3,
-    profileWeight: 'reactive-survivor'
-  },
-  {
-    value: 'tech-skill',
-    label: { es: 'Habilidad del técnico', en: 'Technician skill' },
-    scoreWeight: 4,
-    profileWeight: 'tech-constraint'
-  },
-  {
-    value: 'random',
-    label: { es: 'Como vayan cayendo', en: 'As they come in' },
-    scoreWeight: 1,
-    profileWeight: 'tool-dependent'
-  }]
 
-},
-{
-  id: 'q3',
-  text: {
-    es: '¿Dónde vive tu agenda hoy?',
-    en: 'Where does your schedule live today?'
-  },
-  options: [
   {
-    value: 'paper',
-    label: { es: 'Papel / Pizarra', en: 'Paper / Whiteboard' },
-    scoreWeight: 1,
-    profileWeight: 'tool-dependent'
-  },
-  {
-    value: 'calendar',
-    label: {
-      es: 'Google Calendar / Outlook',
-      en: 'Google Calendar / Outlook'
+    id: 'q5',
+    text: {
+      es: 'En un día normal, ¿cuántas veces reprogramas?',
+      en: 'How close was last week’s plan to reality?'
     },
-    scoreWeight: 3,
-    profileWeight: 'tech-constraint'
+    options: [
+      {
+        value: '0-1',
+        label: {
+          es: '0–1 (casi no cambia)',
+          en: 'Almost identical (0–1 change)'
+        }
+      },
+      {
+        value: '2-3',
+        label: {
+          es: '2–3 (ajustes manejables)',
+          en: 'Close enough (2–3 changes)'
+        }
+      },
+      {
+        value: '4-6',
+        label: {
+          es: '4–6 (bastante movido)',
+          en: 'Pretty different (4–6 changes)'
+        }
+      },
+      {
+        value: '7+',
+        label: {
+          es: '7+ (cambia todo el día)',
+          en: 'The plan was a suggestion (7+)'
+        }
+      }
+    ]
   },
+
   {
-    value: 'excel',
-    label: { es: 'Excel / Hojas de cálculo', en: 'Excel / Spreadsheets' },
-    scoreWeight: 2,
-    profileWeight: 'tool-dependent'
-  },
-  {
-    value: 'fsm',
-    label: {
-      es: 'Software de Field Service (FSM)',
-      en: 'Field Service Software (FSM)'
+    id: 'q6',
+    text: {
+      es: '¿Cómo confirmas que el cliente SÍ estará disponible?',
+      en: 'How do you confirm the customer will be home?'
     },
-    scoreWeight: 5,
-    profileWeight: 'balanced'
-  }]
+    options: [
+      {
+        value: 'auto',
+        label: {
+          es: 'Automático (SMS/Email)',
+          en: 'Automated reminders (SMS/email)'
+        }
+      },
+      {
+        value: 'manual-text',
+        label: {
+          es: 'Texto manual',
+          en: 'Manual texts'
+        }
+      },
+      {
+        value: 'calls',
+        label: {
+          es: 'Llamada',
+          en: 'Manual calls'
+        }
+      },
+      {
+        value: 'none',
+        label: {
+          es: 'No es consistente',
+          en: 'No consistent confirmation'
+        }
+      }
+    ]
+  }
+];
 
-},
-{
-  id: 'q4',
-  text: {
-    es: '¿Qué te cuesta más dinero esta semana?',
-    en: 'What is costing you the most money this week?'
-  },
-  options: [
-  {
-    value: 'no-shows',
-    label: {
-      es: 'No-shows / Cliente no está',
-      en: 'No-shows / Customer not home'
-    },
-    scoreWeight: 2,
-    profileWeight: 'reactive-survivor'
-  },
-  {
-    value: 'drive-time',
-    label: { es: 'Tiempo de manejo (Drive time)', en: 'Drive time' },
-    scoreWeight: 3,
-    profileWeight: 'ruta-first'
-  },
-  {
-    value: 'callbacks',
-    label: {
-      es: 'Volver por falta de repuestos',
-      en: 'Callbacks (missing parts)'
-    },
-    scoreWeight: 2,
-    profileWeight: 'tech-constraint'
-  },
-  {
-    value: 'gaps',
-    label: { es: 'Huecos en la agenda', en: 'Schedule gaps' },
-    scoreWeight: 3,
-    profileWeight: 'balanced'
-  }]
-
-},
-{
-  id: 'q5',
-  text: {
-    es: 'En un día típico, ¿cuántas veces cambia el plan?',
-    en: 'On a typical day, how often does the plan change?'
-  },
-  options: [
-  {
-    value: '0-1',
-    label: { es: '0 - 1 vez', en: '0 - 1 time' },
-    scoreWeight: 5,
-    profileWeight: 'balanced'
-  },
-  {
-    value: '2-3',
-    label: { es: '2 - 3 veces', en: '2 - 3 times' },
-    scoreWeight: 3,
-    profileWeight: 'ruta-first'
-  },
-  {
-    value: '4-6',
-    label: { es: '4 - 6 veces', en: '4 - 6 times' },
-    scoreWeight: 2,
-    profileWeight: 'reactive-survivor'
-  },
-  {
-    value: '7+',
-    label: { es: '7+ veces (Caos total)', en: '7+ times (Total chaos)' },
-    scoreWeight: 1,
-    profileWeight: 'tool-dependent'
-  }]
-
-},
-{
-  id: 'q6',
-  text: {
-    es: '¿Cómo confirmas que el cliente estará disponible?',
-    en: 'How do you confirm the customer will be available?'
-  },
-  options: [
-  {
-    value: 'auto',
-    label: { es: 'Automático (SMS/Email)', en: 'Automatic (SMS/Email)' },
-    scoreWeight: 5,
-    profileWeight: 'balanced'
-  },
-  {
-    value: 'manual-text',
-    label: { es: 'Mensajes de texto manuales', en: 'Manual text messages' },
-    scoreWeight: 3,
-    profileWeight: 'tech-constraint'
-  },
-  {
-    value: 'calls',
-    label: { es: 'Llamadas telefónicas', en: 'Phone calls' },
-    scoreWeight: 2,
-    profileWeight: 'reactive-survivor'
-  },
-  {
-    value: 'none',
-    label: { es: 'No es consistente', en: 'Not consistent' },
-    scoreWeight: 1,
-    profileWeight: 'tool-dependent'
-  }]
-
-}];
-
-
-export const PROFILES: Record<
-  OperatorProfile,
-  {
-    title: {es: string;en: string;};
-    description: {es: string;en: string;};
-    quickWins: {es: string[];en: string[];};
-  }> =
-{
+export const PROFILES: Record<string, Profile> = {
   'ruta-first': {
-    title: { es: 'Estratega de Rutas', en: 'Route Strategist' },
+    title: {
+      es: 'Optimizador de Ruta',
+      en: 'Route Optimizer'
+    },
     description: {
-      es: 'Tienes buen control geográfico, pero a veces la rigidez te hace perder oportunidades de urgencia.',
-      en: 'You have good geographic control, but sometimes rigidity causes you to miss urgent opportunities.'
+      es: 'Tienes el día pensado por zonas y eso baja el drive time. El reto es mantener flexibilidad para meter urgencias sin romper la agenda.',
+      en: 'You prioritize route density and minimize drive time — great. The opportunity is adding flexibility without breaking the day.'
     },
     quickWins: {
       es: [
-      'Implementar "ventanas de llegada" de 2 horas en lugar de rutas fijas.',
-      'Usar SMS automáticos 30 min antes de llegar.'],
-
+        'Reserva 1 “slot flexible” al día para urgencias (y rellénalo si no se usa).',
+        'Envía “en camino” + ventana de llegada por SMS para bajar llamadas y no-shows.'
+      ],
       en: [
-      'Implement 2-hour "arrival windows" instead of fixed routes.',
-      'Use automatic SMS 30 mins before arrival.']
-
+        'Reserve one flexible “buffer slot” per day and protect it.',
+        'Send “on my way” + arrival windows to reduce calls and no-shows.'
+      ]
     }
   },
+
   'tech-constraint': {
-    title: { es: 'Limitado por Técnicos', en: 'Technician Constrained' },
+    title: {
+      es: 'Agenda por Especialidades',
+      en: 'Skill-Constrained Scheduler'
+    },
     description: {
-      es: 'Tu agenda depende demasiado de quién sabe hacer qué. Necesitas estandarizar habilidades.',
-      en: 'Your schedule depends too much on who knows how to do what. You need to standardize skills.'
+      es: 'La agenda depende de quién puede hacer qué. Si estandarizas habilidades y repuestos, puedes llenar huecos más rápido y evitar retrabajos.',
+      en: 'Your schedule is driven by tech skills and constraints. Standardization unlocks faster scheduling and fewer callbacks.'
     },
     quickWins: {
       es: [
-      'Crear una matriz de habilidades simple para tus técnicos.',
-      'Agrupar trabajos por tipo, no solo por zona.'],
-
+        'Crea una matriz simple de habilidades (tech × tipo de trabajo) y úsala al agendar.',
+        'Checklist de repuestos por tipo de servicio para reducir “volver por falta de piezas”.'
+      ],
       en: [
-      'Create a simple skills matrix for your technicians.',
-      'Group jobs by type, not just by zone.']
-
+        'Create a simple skills matrix (tech × job type) and use it at booking.',
+        'Use parts checklists by job type to reduce return trips.'
+      ]
     }
   },
+
   'tool-dependent': {
-    title: { es: 'Bombero Manual', en: 'Manual Firefighter' },
+    title: {
+      es: 'Control Manual',
+      en: 'Tool-Dependent Dispatcher'
+    },
     description: {
-      es: 'Estás apagando fuegos con herramientas que no escalan (papel/excel). El caos es tu normalidad.',
-      en: "You are putting out fires with tools that don't scale (paper/excel). Chaos is your normal."
+      es: 'Mucho depende de tu memoria, papel o Excel. Eso dificulta seguimiento, confirmación y llenar huecos cuando hay cambios.',
+      en: 'Your operation depends heavily on your main tool. If it fails, the whole day suffers.'
     },
     quickWins: {
       es: [
-      'Mover la agenda a un calendario digital compartido hoy mismo.',
-      'Establecer una hora de corte para cambios en la ruta.'],
-
+        'Pasa a un calendario compartido (aunque sea Google Calendar) para que todos vean lo mismo.',
+        'Regla de confirmación: 24h antes + 2h antes (texto) para evitar viajes en vano.'
+      ],
       en: [
-      'Move the schedule to a shared digital calendar today.',
-      'Set a cutoff time for route changes.']
-
+        'Move the schedule into a shared calendar for team visibility.',
+        'Adopt a 24h + 2h confirmation rule to cut wasted trips.'
+      ]
     }
   },
+
   'reactive-survivor': {
-    title: { es: 'Sobreviviente Reactivo', en: 'Reactive Survivor' },
+    title: {
+      es: 'Modo Urgencias',
+      en: 'Reactive Survivor'
+    },
     description: {
-      es: 'El cliente manda y tú corres. Esto genera altos costos de combustible y estrés en el equipo.',
-      en: 'The customer rules and you run. This generates high fuel costs and team stress.'
+      es: 'Respondes rápido, pero la agenda se vuelve frágil: más reprogramaciones, más manejo y más huecos. Con reglas simples, puedes recuperar control.',
+      en: 'You handle chaos fast, but the schedule is fragile. Simple rules can restore control.'
     },
     quickWins: {
       es: [
-      'Cobrar extra por servicios de "emergencia" fuera de ruta.',
-      'Confirmar citas el día anterior para evitar viajes en vano.'],
-
+        'Cambia a ventanas de llegada de 2 horas para absorber retrasos sin “caos”.',
+        'Bloquea un “slot de emergencia” diario (2–4 PM funciona bien) y protégelo.'
+      ],
       en: [
-      'Charge extra for "emergency" services off-route.',
-      'Confirm appointments the day before to avoid wasted trips.']
-
+        'Switch to 2-hour arrival windows to absorb delays.',
+        'Block one daily “emergency slot” and protect it.'
+      ]
     }
   },
+
   balanced: {
-    title: { es: 'Operador Balanceado', en: 'Balanced Operator' },
+    title: {
+      es: 'Listo para Escalar',
+      en: 'Balanced Operator'
+    },
     description: {
-      es: 'Tienes un buen sistema. El siguiente paso es la optimización automática y escalar.',
-      en: 'You have a good system. The next step is automatic optimization and scaling.'
+      es: 'Tienes una base sólida. Con confirmación y seguimiento más consistentes, puedes capturar más trabajos sin quemar al equipo.',
+      en: 'You have a solid mix of structure and flexibility. A few upgrades can level you up fast.'
     },
     quickWins: {
       es: [
-      'Automatizar la encuesta de satisfacción post-servicio.',
-      'Analizar rentabilidad por código postal.'],
-
+        'Automatiza recordatorios/confirmación (SMS) para bajar no-shows.',
+        'Agrupa trabajos por zona 2 días a la semana para abrir más espacios por técnico.'
+      ],
       en: [
-      'Automate post-service satisfaction surveys.',
-      'Analyze profitability by ZIP code.']
-
+        'Automate confirmations to reduce no-shows.',
+        'Batch jobs by zip code to open more capacity per tech.'
+      ]
     }
   }
 };
